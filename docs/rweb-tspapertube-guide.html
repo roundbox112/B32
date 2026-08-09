@@ -1,0 +1,688 @@
+<title>คู่มือปรับเว็บ TS Paper Tube บน R-Web</title>
+<style>
+:root{
+  --ground:#FAF6EF; --ground2:#F3EBDE; --surface:#FFFFFF; --line:#E5D9C6; --line2:#D3C2A8;
+  --ink:#3A2C24; --ink2:#6E5C4E; --accent:#3F6063; --accentSoft:#E4EDEB;
+  --sand:#D7B889; --gold:#A9711A; --goldSoft:#F6EBD8; --warn:#9B4A2F; --warnSoft:#FAE8E0;
+  --ok:#3F6063;
+  --mono: ui-monospace, "SFMono-Regular", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans Thai", "Sarabun", "Noto Sans Thai", "Leelawadee UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#1D1714; --ground2:#251D18; --surface:#2A221C; --line:#3D322A; --line2:#4E4036;
+    --ink:#F2E8DA; --ink2:#B5A392; --accent:#8FBAB7; --accentSoft:#22322F;
+    --sand:#C9A87A; --gold:#D9A44C; --goldSoft:#33281A;
+    --warn:#E1937A; --warnSoft:#3A241C; --ok:#8FBAB7;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1D1714; --ground2:#251D18; --surface:#2A221C; --line:#3D322A; --line2:#4E4036;
+  --ink:#F2E8DA; --ink2:#B5A392; --accent:#8FBAB7; --accentSoft:#22322F;
+  --sand:#C9A87A; --gold:#D9A44C; --goldSoft:#33281A; --warn:#E1937A; --warnSoft:#3A241C; --ok:#8FBAB7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px; margin:0 auto; padding:0 22px 96px}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+/* ---------- masthead ---------- */
+header.mast{padding:56px 0 30px; border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+h1{font-size:clamp(28px,4.6vw,42px); line-height:1.22; margin:0 0 14px; text-wrap:balance; letter-spacing:-.01em}
+.lede{font-size:18px; color:var(--ink2); margin:0; max-width:62ch}
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.chip{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; padding:5px 10px; border:1px solid var(--line2); border-radius:999px; color:var(--ink2)}
+
+/* ---------- structure ---------- */
+h2{font-size:clamp(21px,2.7vw,26px); line-height:1.3; margin:0 0 6px; text-wrap:balance}
+h3{font-size:17.5px; margin:26px 0 8px; text-wrap:balance}
+section.phase{padding-top:46px}
+.phase-head{display:flex; gap:16px; align-items:baseline; border-top:2px solid var(--ink); padding-top:14px; margin-bottom:8px}
+.phase-num{font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--accent); white-space:nowrap; padding-top:5px}
+.phase-sub{color:var(--ink2); margin:0 0 4px; max-width:64ch}
+p{margin:0 0 14px; max-width:70ch}
+
+/* ---------- steps ---------- */
+ol.steps{list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:2px}
+ol.steps>li{display:grid; grid-template-columns:62px 1fr; gap:0 16px; padding:16px 0; border-top:1px solid var(--line)}
+ol.steps>li:last-child{border-bottom:1px solid var(--line)}
+.sn{font-family:var(--mono); font-size:12.5px; color:var(--ink2); padding-top:4px; font-variant-numeric:tabular-nums}
+.st{font-weight:700; margin:0 0 6px}
+.sbody{min-width:0}
+.sbody>*:last-child{margin-bottom:0}
+.sbody ul{margin:8px 0 0; padding-left:20px}
+.sbody li{margin-bottom:5px}
+kbd{font-family:var(--mono); font-size:.86em; background:var(--ground2); border:1px solid var(--line2); border-bottom-width:2px; border-radius:5px; padding:1px 6px; color:var(--ink); white-space:nowrap}
+code{font-family:var(--mono); font-size:.87em; background:var(--ground2); padding:1px 5px; border-radius:4px}
+.path{font-family:var(--mono); font-size:12.5px; color:var(--accent); display:block; margin:0 0 8px; letter-spacing:.01em}
+
+/* ---------- callouts ---------- */
+.note{border-left:3px solid var(--accent); background:var(--accentSoft); padding:14px 16px; border-radius:0 8px 8px 0; margin:16px 0}
+.warn{border-left:3px solid var(--warn); background:var(--warnSoft); padding:14px 16px; border-radius:0 8px 8px 0; margin:16px 0}
+.note>*:last-child,.warn>*:last-child{margin-bottom:0}
+.note .lbl,.warn .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:5px}
+.note .lbl{color:var(--accent)} .warn .lbl{color:var(--warn)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:560px}
+th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{background:var(--ground2); font-size:12px; font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); font-weight:600}
+tbody tr:last-child td{border-bottom:none}
+td code{white-space:nowrap}
+
+/* ---------- palette ---------- */
+.pal{display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:10px; margin:18px 0}
+.sw{border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface)}
+.sw .band{height:56px}
+.sw .txt{padding:9px 11px}
+.sw b{display:block; font-size:13px}
+.sw span{font-family:var(--mono); font-size:11.5px; color:var(--ink2)}
+
+/* ---------- checklist ---------- */
+ul.check{list-style:none; padding:0; margin:16px 0; display:grid; gap:0}
+ul.check li{display:grid; grid-template-columns:26px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:15.5px}
+ul.check li::before{content:"☐"; font-family:var(--mono); color:var(--accent); font-size:15px}
+
+details{border:1px solid var(--line); border-radius:10px; padding:0 16px; margin:14px 0; background:var(--surface)}
+summary{cursor:pointer; font-weight:700; padding:13px 0; list-style-position:outside}
+details[open] summary{border-bottom:1px solid var(--line); margin-bottom:12px}
+details>*:last-child{margin-bottom:14px}
+
+footer.end{margin-top:60px; padding-top:22px; border-top:1px solid var(--line); font-size:14px; color:var(--ink2)}
+@media (max-width:620px){
+  ol.steps>li{grid-template-columns:1fr; gap:6px}
+  .sn{padding-top:0}
+  .phase-head{flex-direction:column; gap:2px}
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">TS Paper Tube · Readyplanet R-Web</p>
+  <h1>คู่มือปรับเว็บ tspapertube.co.th ให้ตรงแบบใหม่ — ทีละขั้น</h1>
+  <p class="lede">แปลงเอกสาร <em>TS Website — Preliminary Scope</em> และแบบ <em>Paper Core Homepage Design</em> ให้เป็นลำดับงานจริงที่กดทำได้ในหลังบ้าน R-Web โดยไม่ทำให้อันดับ Google ที่มีอยู่หาย</p>
+  <div class="meta">
+    <span class="chip">10 Phase</span>
+    <span class="chip">~55 ขั้นตอน</span>
+    <span class="chip">ประเมิน 3–5 สัปดาห์</span>
+    <span class="chip">ไม่ต้องเขียนโค้ด</span>
+  </div>
+</header>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">อ่านก่อน</span><h2>5 เรื่องที่ต้องเข้าใจก่อนแตะปุ่มแรก</h2></div>
+  <p class="phase-sub">สี่ในห้าข้อนี้ ถ้ารู้ทีหลังจะต้องรื้องานที่ทำไปแล้ว</p>
+
+  <ol class="steps">
+    <li><span class="sn">01</span><div class="sbody">
+      <p class="st">R-Web ทำตามแบบใน PDF ได้ประมาณ 85% — ที่เหลือต้องหาทางเลี่ยง</p>
+      <p>R-Web เป็นระบบสำเร็จรูปบน Smart Theme คุณเลือกสี ฟอนต์ Header/Footer และต่อ “Section” เป็นบล็อกได้ แต่ไม่ได้แก้ CSS อิสระ ส่วนที่แบบกำหนดไว้แต่ R-Web ไม่มีให้ตรง ๆ (แถบสีคาดเต็มความกว้าง, การ์ดพับเปิด-ปิด, แถบปุ่มลอยล่างจอมือถือ) มีทางออกอยู่ใน <a href="#limit">ตารางข้อจำกัด</a> ท้ายหน้า</p>
+    </div></li>
+
+    <li><span class="sn">02</span><div class="sbody">
+      <p class="st">ห้ามลบเมนูเดิมทิ้งแล้วสร้างใหม่</p>
+      <p>URL ของคุณเป็นแบบ <code>/17156049/contact-us</code> — เลขนั้นคือ ID ของเมนู ถ้าลบเมนูแล้วสร้างใหม่ เลขจะเปลี่ยน หน้าเดิมกลายเป็น 404 และอันดับ Google ที่สะสมมาหายทันที</p>
+      <p><b>กติกา:</b> หน้าไหนที่ยังมีอยู่ในโครงใหม่ ให้ <b>เข้าไปแก้เนื้อหาในเมนูเดิม</b> เสมอ ห้ามลบแล้วทำใหม่</p>
+    </div></li>
+
+    <li><span class="sn">03</span><div class="sbody">
+      <p class="st">สร้างหน้าใหม่เป็น Landing Page ทดสอบ แล้วค่อยสลับ</p>
+      <p>อย่าแก้หน้าแรกสด ๆ ให้ลูกค้าเห็นระหว่างทำ ให้สร้าง Landing Page ชื่อ <code>home-2026</code> ประกอบให้เสร็จ ตรวจบนมือถือจริง แล้วจึงย้ายมาเป็นหน้าแรก</p>
+    </div></li>
+
+    <li><span class="sn">04</span><div class="sbody">
+      <p class="st">แบบที่ส่งมาคือหน้าของ “กลุ่ม Paper Core” ยังไม่ใช่หน้าแรกของบริษัท</p>
+      <p>สังเกตแถบบนสุดของแบบเขียนว่า <code>01 · PAPER CORE</code> และ Section 03 ให้เลือกกลุ่มธุรกิจอีกที แปลว่าแบบนี้เป็น <b>เทมเพลตของหนึ่งกลุ่มสินค้า</b> ที่จะเอาไปใช้ซ้ำกับ Poster Tube และ TS Tube Box โดยเปลี่ยนสีเน้นและภาพ — ดู <a href="#decide">ข้อตัดสินใจ A</a></p>
+    </div></li>
+
+    <li><span class="sn">05</span><div class="sbody">
+      <p class="st">เอกสาร Scope บอก 5 หมวด แต่แบบโชว์ 3 กลุ่ม — ไม่ได้ขัดกัน</p>
+      <p>3 กลุ่มที่ผลิตเอง (Paper Core / Poster Tube / TS Tube Box) ทำเป็นหน้าเต็มบนเว็บหลัก ส่วนหลอดกระดาษและแก้วสกรีนลาย ตาม Scope ข้อ 5.4–5.5 ให้ทำเป็น <b>การ์ดหมวดสินค้าที่ลิงก์ออกไป</b> <code>tspaperstraws.com</code> ไม่ต้องย้ายเนื้อหามา</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase" id="decide">
+  <div class="phase-head"><span class="phase-num">ตัดสินใจ</span><h2>3 คำถามที่ต้องตอบก่อนเริ่ม Phase 0</h2></div>
+  <p class="phase-sub">ตอบผิดหรือข้ามไป จะรู้ตัวตอนทำไปแล้วครึ่งทาง</p>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:70px">ข้อ</th><th>คำถาม</th><th>ทางเลือก</th><th>คำแนะนำ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>A</code></td>
+        <td>หน้าแรกของเว็บ (<code>tspapertube.co.th/</code>) จะเป็นหน้ารวมบริษัท หรือหน้า Paper Core ตามแบบ?</td>
+        <td>A1 หน้ารวมบริษัท แล้วมีหน้า Paper Core แยก<br>A2 หน้าแรก = Paper Core เลย</td>
+        <td><b>เลือก A1</b> — Scope ข้อ 4 ระบุว่าหน้าแรกต้องตอบว่า “บริษัทคือใคร” และ “สินค้า 5 หมวด” ก่อน ส่วนแบบที่ได้มาเอาไปใช้เป็นเทมเพลตหน้ากลุ่มสินค้าทั้ง 3 กลุ่ม</td>
+      </tr>
+      <tr>
+        <td><code>B</code></td>
+        <td>แพ็กเกจ R-Web ที่ใช้อยู่ รองรับสองภาษา (ไทย/อังกฤษ) หรือไม่?</td>
+        <td>B1 รองรับ → ทำคู่กันตั้งแต่แรก<br>B2 ไม่รองรับ → ทำไทยก่อน</td>
+        <td>โทรถาม Readyplanet ก่อนลงมือ ถ้าไม่รองรับ อย่าเพิ่งฝืน ให้ทำไทยให้เสร็จ แล้วค่อยคุยเรื่องอัปเกรด — การมาเติมภาษาอังกฤษทีหลังแพงกว่าการทำพร้อมกันมาก</td>
+      </tr>
+      <tr>
+        <td><code>C</code></td>
+        <td>ปุ่ม “สมัครงาน” (Scope หน้าสุดท้าย) จะรับสมัครผ่านฟอร์มบนเว็บ หรือส่งไป LINE ฝ่ายบุคคล?</td>
+        <td>C1 ฟอร์มแนบ Resume บนเว็บ<br>C2 ลิงก์ออกไป LINE</td>
+        <td>เริ่มที่ <b>C1 + ปุ่ม LINE สำรอง</b> — ฟอร์มเก็บใบสมัครเป็นระบบ ค้นย้อนหลังได้ ส่วน LINE ไว้ให้คนที่ไม่สะดวกกรอก</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <span class="lbl">หมายเหตุเรื่องชื่อปุ่ม</span>
+    <p>ชื่อเมนูในหลังบ้านที่อ้างถึงในคู่มือนี้อิงจากคู่มือ R-Web ฉบับปัจจุบัน ถ้าเวอร์ชันของคุณเรียกต่างไปเล็กน้อย ให้ดูตำแหน่งเทียบเคียง หรือเปิดคู่มือทางการที่ <a href="https://rweb-manual.readyplanet.com/">rweb-manual.readyplanet.com</a> และ <a href="https://help.readyplanet.com/575/r-web">help.readyplanet.com</a> ควบคู่กัน</p>
+  </div>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 0</span><h2>เตรียมของ — ทำให้เสร็จก่อนเปิดหลังบ้าน</h2></div>
+  <p class="phase-sub">ประมาณครึ่งวัน ถ้าข้าม Phase นี้ คุณจะติดขัดกลางทางทุก Section</p>
+
+  <ol class="steps">
+    <li><span class="sn">0.1</span><div class="sbody">
+      <p class="st">จดรายการ URL เดิมทั้งหมด</p>
+      <p>เปิด <code>tspapertube.co.th/sitemap.xml</code> คัดลอกทุกบรรทัดลงตาราง Excel 3 คอลัมน์: <b>URL เดิม</b> · <b>ชื่อหน้า</b> · <b>จะเก็บ / ย้ายไปหน้าไหน</b></p>
+      <p>ไฟล์นี้จะกลายเป็นแผน Redirect ใน Phase 9 เก็บไว้ให้ดี</p>
+    </div></li>
+
+    <li><span class="sn">0.2</span><div class="sbody">
+      <p class="st">รวบรวมภาพ ตามที่แบบระบุขนาดไว้</p>
+      <ul>
+        <li><b>Hero</b> แกนกระดาษตั้งเรียงบนพื้นครีม หรือภาพในโรงงาน — แนวนอน <b>16:9</b> อย่างน้อย 1600px</li>
+        <li><b>โรงงาน / กระบวนการผลิต</b> — แนวนอน <b>3:2</b> (แบบเขียนกำกับไว้ตรงกรอบ Section 07)</li>
+        <li><b>ไอคอน 6 อุตสาหกรรม</b> Film &amp; Foil, Label &amp; Tape, Textile, Paper, Construction, Special Use — เส้นเดียวกันทั้งชุด ไฟล์ PNG พื้นโปร่ง</li>
+        <li><b>ภาพสินค้าจริง</b> อย่างน้อยกลุ่มละ 4 ภาพ</li>
+        <li><b>ใบรับรอง ISO 9001:2015</b> สแกน PDF</li>
+      </ul>
+      <div class="warn"><span class="lbl">ข้อกำหนดจาก Scope ข้อ 6</span><p>“ใช้ภาพสินค้าจริง โรงงานจริง” — ห้ามใช้ภาพสต็อกในหน้าโรงงานและหน้าคุณภาพ เพราะลูกค้ากลุ่ม QA/จัดซื้อดูออก และมันทำลายความน่าเชื่อถือที่ทั้งเว็บกำลังพยายามสร้าง</p></div>
+    </div></li>
+
+    <li><span class="sn">0.3</span><div class="sbody">
+      <p class="st">เตรียมชุดสี CI ให้พร้อมก่อน</p>
+      <p>ค่าสีต่อไปนี้ดึงมาจากไฟล์แบบโดยตรง ใช้ค่านี้ได้เลยทั้งเว็บ</p>
+      <div class="pal">
+        <div class="sw"><div class="band" style="background:#49362D"></div><div class="txt"><b>น้ำตาลเข้ม</b><span>#49362D · หัวข้อ ปุ่มหลัก แถบสถิติ</span></div></div>
+        <div class="sw"><div class="band" style="background:#456568"></div><div class="txt"><b>เขียวอมเทา</b><span>#456568 · สีเน้น Paper Core</span></div></div>
+        <div class="sw"><div class="band" style="background:#D7B889"></div><div class="txt"><b>แทน / ทราย</b><span>#D7B889 · พื้น Hero, Why TS</span></div></div>
+        <div class="sw"><div class="band" style="background:#C7892B"></div><div class="txt"><b>ทองส้ม</b><span>#C7892B · ปุ่มขอใบเสนอราคา</span></div></div>
+        <div class="sw"><div class="band" style="background:#F7F1E8"></div><div class="txt"><b>ครีม</b><span>#F7F1E8 · พื้นหลังหลัก</span></div></div>
+        <div class="sw"><div class="band" style="background:#EDE3D4"></div><div class="txt"><b>เบจ</b><span>#EDE3D4 · พื้นการ์ด กรอบภาพ</span></div></div>
+        <div class="sw"><div class="band" style="background:#6B5749"></div><div class="txt"><b>น้ำตาลอ่อน</b><span>#6B5749 · ข้อความรอง</span></div></div>
+        <div class="sw"><div class="band" style="background:#FFFFFF; border-bottom:1px solid #E5D9C6"></div><div class="txt"><b>ขาว</b><span>#FFFFFF · การ์ดเนื้อหา</span></div></div>
+      </div>
+      <p><b>สีเน้นแยกตามกลุ่มสินค้า</b> ตาม Scope ข้อ 2 ที่ให้แต่ละกลุ่มมีบุคลิกต่างกันแต่ยังเป็นบริษัทเดียวกัน: Paper Core = <code>#456568</code> เขียวอมเทา · Poster Tube = <code>#C7892B</code> ทองส้ม · TS Tube Box = <code>#A85B3C</code> อิฐ (สีเส้นขอบการ์ด C ในแบบ) — เปลี่ยนแค่สีเน้น ส่วนพื้นครีม ตัวอักษร และปุ่ม ใช้ชุดเดียวกันหมด</p>
+    </div></li>
+
+    <li><span class="sn">0.4</span><div class="sbody">
+      <p class="st">พิมพ์ข้อความทั้งหมดลง Google Docs ก่อน</p>
+      <p>อย่าคิดคำตอนนั่งกรอกในหลังบ้าน มันช้าและได้คำที่ไม่สม่ำเสมอ ข้อความของหน้าแรกทุกบล็อกอยู่ในตาราง <a href="#copy">Phase 3</a> แล้ว ลอกไปวางได้เลย</p>
+    </div></li>
+
+    <li><span class="sn">0.5</span><div class="sbody">
+      <p class="st">ตั้งบัญชีผู้ใช้แยกให้คนที่จะแก้เว็บ</p>
+      <p>Scope ข้อ 7 ระบุว่า “บริษัทสามารถเพิ่มหรือแก้ไขเนื้อหาเบื้องต้นได้” ให้เปิดสิทธิ์ผู้ใช้ระดับแก้เนื้อหาให้ฝ่ายการตลาด ไม่ใช่แชร์รหัสผู้ดูแลระบบร่วมกัน</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 1</span><h2>ตั้งค่า CI ครั้งเดียว ให้ทั้งเว็บเปลี่ยนตาม</h2></div>
+  <p class="phase-sub">Scope ข้อ 6 บรรทัดสุดท้ายบังคับไว้ว่า Header, Footer, ตัวอักษร, ปุ่ม, ตาราง ต้องเป็นระบบเดียวกันทั้งเว็บ — ตั้งที่นี่ที่เดียว อย่าไปตั้งซ้ำรายหน้า</p>
+
+  <ol class="steps">
+    <li><span class="sn">1.1</span><div class="sbody">
+      <span class="path">เข้าสู่ระบบ readyplanet.com → RMP → R-Web</span>
+      <p class="st">เปิดหลังบ้านและหาเมนูออกแบบเว็บไซต์</p>
+      <p>หน้าแรกของ R-Web จะมีสองฝั่งที่คุณจะใช้ตลอดทั้งงานนี้: ฝั่ง <b>ออกแบบเว็บไซต์ / ธีม</b> (สี ฟอนต์ Header Footer) และฝั่ง <b>จัดการเมนู</b> (หน้าและเนื้อหา)</p>
+    </div></li>
+
+    <li><span class="sn">1.2</span><div class="sbody">
+      <span class="path">ออกแบบเว็บไซต์ → ตั้งค่าธีม → สี</span>
+      <p class="st">ใส่ค่าสีจากขั้นตอน 0.3</p>
+      <ul>
+        <li>สีหลัก / สีปุ่มหลัก → <code>#49362D</code></li>
+        <li>สีรอง / สีเน้น → <code>#456568</code></li>
+        <li>สีปุ่มรอง (CTA ขอใบเสนอราคา) → <code>#C7892B</code></li>
+        <li>สีพื้นหลังเว็บ → <code>#F7F1E8</code></li>
+        <li>สีตัวอักษร → <code>#49362D</code> · ข้อความรอง <code>#6B5749</code></li>
+      </ul>
+      <p>กด <kbd>บันทึก</kbd> แล้วดูตัวอย่าง — ถ้าปุ่มบางที่ยังเป็นสีเดิม แปลว่าปุ่มนั้นถูกตั้งสีทับไว้ในตัว Section ต้องตามแก้รายจุดใน Phase 3</p>
+    </div></li>
+
+    <li><span class="sn">1.3</span><div class="sbody">
+      <span class="path">ออกแบบเว็บไซต์ → ตั้งค่าธีม → ตัวอักษร</span>
+      <p class="st">เลือกฟอนต์ไทยที่หัวข้อกับเนื้อหาต่างน้ำหนักกันชัด</p>
+      <p>แบบใช้ฟอนต์ไทยทรงกลมเรขาคณิต หัวข้อหนา เนื้อหาบาง จากรายการฟอนต์ที่ R-Web มีให้ ให้เลือกตามลำดับความใกล้เคียง: <b>Anuphan</b> → <b>IBM Plex Sans Thai</b> → <b>Sarabun</b></p>
+      <ul>
+        <li>หัวข้อ (H1–H3): น้ำหนัก <b>700</b></li>
+        <li>เนื้อหา: น้ำหนัก <b>400</b> ขนาด 16–17px</li>
+        <li>ป้ายกำกับตัวพิมพ์ใหญ่แบบ <code>03 · BUSINESS GROUPS</code>: ขนาด 12px เว้นระยะตัวอักษรกว้าง สี <code>#456568</code></li>
+      </ul>
+      <div class="warn"><span class="lbl">ระวัง</span><p>อย่าใช้ฟอนต์เกิน 2 ตระกูลทั้งเว็บ Scope ข้อ 6 ระบุว่าเว็บต้อง “อ่านข้อมูลได้ง่าย” และ “ไม่วางข้อความแน่นเกินไป” — ฟอนต์หลายตระกูลทำลายทั้งสองข้อ</p></div>
+    </div></li>
+
+    <li><span class="sn">1.4</span><div class="sbody">
+      <span class="path">ออกแบบเว็บไซต์ → Header</span>
+      <p class="st">ประกอบ Header ตามแบบ</p>
+      <p>จากซ้ายไปขวา: โลโก้ <b>TS</b> สี่เหลี่ยมมนสีเขียวอมเทา → ชื่อ <b>PAPER TUBE</b> → บรรทัดรอง <em>Precision in every core</em> → (ดันไปขวาสุด) ปุ่ม <b>ขอใบเสนอราคา</b> พื้นน้ำตาลเข้ม → ปุ่มเมนูสามขีด</p>
+      <ul>
+        <li>อัปโหลดโลโก้เป็น PNG พื้นโปร่ง สูงอย่างน้อย 200px</li>
+        <li>เปิดตัวเลือก <b>Header ติดขอบบน</b> (sticky) ถ้าธีมมีให้ — ปุ่มขอใบเสนอราคาต้องเห็นตลอดการเลื่อน</li>
+        <li>ปุ่ม <b>ขอใบเสนอราคา</b> ลิงก์ไปหน้าฟอร์มที่จะสร้างใน Phase 6</li>
+      </ul>
+    </div></li>
+
+    <li><span class="sn">1.5</span><div class="sbody">
+      <span class="path">ออกแบบเว็บไซต์ → Footer</span>
+      <p class="st">ประกอบ Footer 3 คอลัมน์ ตามแบบหน้า 2</p>
+      <div class="tw"><table>
+        <thead><tr><th>บล็อก</th><th>เนื้อหาที่กรอก</th></tr></thead>
+        <tbody>
+          <tr><td>หัว</td><td><b>TS PAPER TUBE</b><br>Trust · Solution · Work as One<br>ผู้ผลิตแกนกระดาษอุตสาหกรรม ผลิตตามข้อกำหนด</td></tr>
+          <tr><td>คอลัมน์ 1 — สินค้าและบริการ</td><td>Paper Core · Poster Tube · TS Tube Box · หลอดกระดาษ · แก้วสกรีนลาย</td></tr>
+          <tr><td>คอลัมน์ 2 — อุตสาหกรรมและคุณภาพ</td><td>กลุ่มอุตสาหกรรม · มาตรฐานและ QC · ศูนย์ความรู้</td></tr>
+          <tr><td>คอลัมน์ 3 — ติดต่อ TS</td><td>02-897-0694-7 · LINE @tspapertube · www.tspapertube.co.th · ไอคอน Social</td></tr>
+          <tr><td>บรรทัดล่างสุด</td><td>© 2026 TS Paper Tube · One TS family · Distinct product expression</td></tr>
+        </tbody>
+      </table></div>
+      <p>เบอร์ในแบบยังเป็น <code>02-XXX-XXXX</code> ให้ใส่เบอร์จริง <b>02-897-0694-7</b> และทำเป็นลิงก์ <code>tel:</code> เพื่อให้กดโทรจากมือถือได้</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 2</span><h2>วางโครงเมนูใหม่ โดยยังรักษา URL เดิม</h2></div>
+  <p class="phase-sub">R-Web มีเมนูให้เลือก 8 ประเภท เลือกผิดประเภทตั้งแต่แรกแล้วมาเปลี่ยนทีหลังไม่ได้ ต้องสร้างใหม่ = URL เปลี่ยน = SEO หาย</p>
+
+  <ol class="steps">
+    <li><span class="sn">2.1</span><div class="sbody">
+      <p class="st">กางตาราง 0.1 แล้วจับคู่หน้าเดิมกับโครงใหม่</p>
+      <p>ทำทีละแถว ใส่คำตอบในคอลัมน์ที่สาม 1 ใน 3 แบบ: <b>เก็บไว้แก้เนื้อหา</b> · <b>ยุบไปรวมกับหน้า…</b> · <b>ไม่ใช้แล้ว</b> — หน้าที่ตอบ “ยุบ” หรือ “ไม่ใช้” ทุกหน้าต้องมี Redirect ใน Phase 9</p>
+    </div></li>
+
+    <li><span class="sn">2.2</span><div class="sbody">
+      <span class="path">จัดการเมนู → เพิ่มเมนู</span>
+      <p class="st">สร้างโครงเมนูตามตารางนี้ให้ครบก่อน แล้วค่อยเติมเนื้อหา</p>
+      <div class="tw"><table>
+        <thead><tr><th>เมนู</th><th>ประเภทเมนูที่เลือก</th><th>ทำไมต้องประเภทนี้</th></tr></thead>
+        <tbody>
+          <tr><td>หน้าแรก</td><td>Landing Page</td><td>ต้องต่อ Section หลายชั้นแบบอิสระ</td></tr>
+          <tr><td>สินค้าและบริการ (แม่)</td><td>เมนูข้อความ</td><td>เป็นหัวข้อกางเมนูย่อย ตัวมันเองไม่มีเนื้อหา</td></tr>
+          <tr><td>› Paper Core</td><td>Landing Page</td><td>ใช้เทมเพลตจากแบบที่ส่งมาทั้งหน้า</td></tr>
+          <tr><td>› Poster Tube</td><td>Landing Page</td><td>เทมเพลตเดียวกัน เปลี่ยนสีเน้นเป็นทองส้ม</td></tr>
+          <tr><td>› TS Tube Box</td><td>Landing Page</td><td>เทมเพลตเดียวกัน เปลี่ยนสีเน้นเป็นอิฐ</td></tr>
+          <tr><td>› หลอดกระดาษ</td><td>เมนูลิงก์</td><td>Scope 5.4 ให้ลิงก์ออก tspaperstraws.com</td></tr>
+          <tr><td>› แก้วสกรีนลาย</td><td>เมนูลิงก์</td><td>Scope 5.5 ให้ลิงก์ออกเว็บเดิม</td></tr>
+          <tr><td>รายการสินค้า</td><td>หมวดหมู่สินค้า</td><td>ให้ลูกค้ากรองตามขนาด/ประเภทได้</td></tr>
+          <tr><td>คุณภาพและมาตรฐาน</td><td>บทความ</td><td>เนื้อหาแน่น ยาว ต้องให้ Google เก็บ</td></tr>
+          <tr><td>เกี่ยวกับบริษัท</td><td>บทความ</td><td>ประวัติ วิสัยทัศน์ THE TS WAY</td></tr>
+          <tr><td>ศูนย์ความรู้</td><td>เมนูป้ายกำกับ</td><td>บทความหลายชิ้น ต้องรวมตามแท็ก</td></tr>
+          <tr><td>ติดต่อเรา / ขอใบเสนอราคา</td><td>Landing Page + Section แบบฟอร์ม</td><td>ต้องมีทั้งแผนที่ ช่องทาง และฟอร์ม</td></tr>
+          <tr><td>ร่วมงานกับเรา</td><td>Landing Page + Section แบบฟอร์ม</td><td>ตำแหน่งงาน + ฟอร์มแนบ Resume</td></tr>
+        </tbody>
+      </table></div>
+    </div></li>
+
+    <li><span class="sn">2.3</span><div class="sbody">
+      <p class="st">ตั้งชื่อ URL ให้อ่านออกทุกเมนูใหม่</p>
+      <p>ตอนสร้างเมนู ช่อง URL / Permalink ให้พิมพ์เอง อย่าปล่อยให้ระบบตั้งจากชื่อไทย ใช้ <code>paper-core</code>, <code>poster-tube</code>, <code>ts-tube-box</code>, <code>quality</code>, <code>about-us</code>, <code>knowledge</code>, <code>contact-us</code>, <code>careers</code></p>
+    </div></li>
+
+    <li><span class="sn">2.4</span><div class="sbody">
+      <p class="st">จัดลำดับเมนูบนสุดให้เหลือ 6 รายการ</p>
+      <p>สินค้าและบริการ · อุตสาหกรรม · คุณภาพและมาตรฐาน · เกี่ยวกับบริษัท · ศูนย์ความรู้ · ติดต่อเรา — ส่วน “ขอใบเสนอราคา” และ “ร่วมงานกับเรา” เป็นปุ่ม ไม่ใช่รายการเมนู</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase" id="copy">
+  <div class="phase-head"><span class="phase-num">Phase 3</span><h2>ประกอบหน้าตามแบบ ทีละ Section</h2></div>
+  <p class="phase-sub">ทำที่ Landing Page <code>paper-core</code> ก่อน เพราะแบบที่ส่งมาคือหน้านี้ พอเสร็จแล้วค่อยกดคัดลอกหน้าไปทำอีก 2 กลุ่ม</p>
+
+  <div class="note">
+    <span class="lbl">วิธีทำงานในหน้านี้</span>
+    <p>เปิดเมนู → กด <kbd>เพิ่ม Section</kbd> → เลือกรูปแบบ Section → กรอกเนื้อหา → บันทึก → เพิ่ม Section ถัดไป ทำเรียงจากบนลงล่างตามตาราง ห้ามข้าม เพราะการสลับลำดับ Section ทีหลังในบางธีมทำได้ลำบาก</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:52px">ลำดับ</th><th>Section ตามแบบ</th><th>รูปแบบ Section ที่เลือกใน R-Web</th><th>เนื้อหาที่กรอก (ลอกไปวางได้)</th></tr></thead>
+    <tbody>
+      <tr><td><code>1</code></td><td><b>แถบกลุ่มธุรกิจ</b><br>01 · PAPER CORE</td><td>Section ข้อความ พื้นสีเต็มความกว้าง</td><td>พื้น <code>#456568</code> ตัวอักษรขาว ขนาดเล็ก เว้นระยะกว้าง: <code>01 · PAPER CORE</code></td></tr>
+
+      <tr><td><code>2</code></td><td><b>Hero</b><br>HERO · VALUE PROPOSITION</td><td>Section รูปภาพ + ข้อความ + ปุ่ม (พื้นสี <code>#D7B889</code>)</td><td>
+        <b>ป้าย:</b> HERO · VALUE PROPOSITION<br>
+        <b>หัวข้อ:</b> แกนกระดาษที่แม่นยำ เพื่อทุกกระบวนการผลิต<br>
+        <b>คำอธิบาย:</b> ผลิตตามข้อกำหนดจริงของสายการผลิต ตรวจวัด ID · Length · Thickness ทุกล็อต พร้อมทีมเทคนิคที่ช่วยประเมินสเปกก่อนสั่งจริง<br>
+        <b>ปุ่ม 1:</b> ขอคำปรึกษา → <code>/contact-us</code><br>
+        <b>ปุ่ม 2:</b> สินค้าและโซลูชัน → <code>/paper-core#products</code><br>
+        <b>ภาพ:</b> Hero 16:9
+      </td></tr>
+
+      <tr><td><code>3</code></td><td><b>แถบความน่าเชื่อถือ</b><br>4 ตัวเลข</td><td>Section คอลัมน์ 4 ช่อง พื้น <code>#49362D</code> ตัวอักษรครีม</td><td>
+        <b>40+ ปี</b> — ประสบการณ์ผลิตแกนกระดาษ<br>
+        <b>ISO 9001:2015</b> — ระบบบริหารคุณภาพ<br>
+        <b>Made to Spec</b> — ผลิตตามข้อกำหนดลูกค้า<br>
+        <b>Technical Support</b> — ทีมช่วยประเมินสเปก
+      </td></tr>
+
+      <tr><td><code>4</code></td><td><b>กลุ่มธุรกิจ</b><br>03 · BUSINESS GROUPS</td><td>Section การ์ด 4 ใบ (การ์ดขาว เส้นบนสีตามกลุ่ม)</td><td>
+        <b>หัวข้อ:</b> เริ่มจากสิ่งที่คุณกำลังมองหา<br>
+        <b>คำอธิบาย:</b> เลือกกลุ่มธุรกิจเพื่อดูสเปก ตัวอย่างงาน และเงื่อนไขการสั่งผลิต<br><br>
+        <b>A · PAPER CORE</b> — แกนกระดาษอุตสาหกรรม · สเปก · ปริมาณ · งานพิมพ์ฉลาก · คู่มือรูปแบบ · ปุ่ม “ดูโซลูชัน”<br>
+        <b>B · POSTER TUBE</b> — กระบอกโปสเตอร์ · พร้อมฝาปิด · สั่งผลิตธุรกิจ · เลือกขนาดเร็ว · ปุ่ม “เลือกสินค้า”<br>
+        <b>C · TS TUBE BOX</b> — บรรจุภัณฑ์ทรงกระบอก · เลือกวัสดุ · ฝา · งานพิมพ์แบรนด์ · ปุ่ม “เริ่มออกแบบ”<br>
+        <b>D · CORPORATE</b> — QA / Auditor Support · มาตรฐาน · เอกสาร · เยี่ยมชมโรงงาน · ปุ่ม “ดูข้อมูลบริษัท”
+      </td></tr>
+
+      <tr><td><code>5</code></td><td><b>เส้นทางลูกค้า</b><br>04 · CUSTOMER JOURNEY</td><td>Section การ์ดเรียงแนวตั้ง (ถ้าธีมมี Accordion ให้ใช้ Accordion)</td><td>
+        <b>หัวข้อ:</b> วันนี้คุณอยู่ในสถานการณ์ไหน?<br><br>
+        <b>A1 รู้สเปกแล้ว</b> — ตรวจความเป็นไปได้ ราคา และต้นทุน → ส่งสเปก ID × Length × Thickness<br>
+        <b>A2 มีปัญหา ยังไม่รู้สเปก</b> — งานย่น งานยุบ หรือแกนหมุนไม่นิ่ง → ให้ TS ช่วยวิเคราะห์<br>
+        <b>A3 กำลังพัฒนาสินค้าใหม่</b> — วางแผนต้นทุนและตัวอย่างก่อนผลิตจริง → เริ่ม Project ร่วมกัน<br>
+        <b>B1</b> พร้อมส่ง / จำนวนน้อย · <b>B2</b> สั่งผลิตสำหรับธุรกิจ · <b>C1</b> อยากได้แบบ · <b>C2</b> มีแบบแล้ว
+      </td></tr>
+
+      <tr><td><code>6</code></td><td><b>อุตสาหกรรม</b><br>05 · INDUSTRIES</td><td>Section ตาราง 3 คอลัมน์ × 2 แถว (มือถือยุบเหลือ 2 คอลัมน์)</td><td>
+        <b>หัวข้อ:</b> ค้นหาจากอุตสาหกรรมของคุณ<br>
+        ไอคอน + ชื่อ 6 ช่อง: Film &amp; Foil · Label &amp; Tape · Textile · Paper · Construction · Special Use<br>
+        แต่ละช่องลิงก์ไปหน้าอุตสาหกรรมนั้น ๆ
+      </td></tr>
+
+      <tr><td><code>7</code></td><td><b>จุดแข็ง</b><br>06 · WHY TS</td><td>Section การ์ด 5 ใบ พื้น Section <code>#D7B889</code> การ์ดพื้นครีม</td><td>
+        <b>หัวข้อ:</b> มากกว่าการผลิต คือการช่วยให้งานเดินต่อ<br><br>
+        <b>Know-how</b> เข้าใจงานแต่ละสายการผลิต · <b>Quality</b> ควบคุมมาตรฐานทุกล็อต · <b>Solution</b> ช่วยแก้ปัญหาหน้างาน · <b>Service</b> ทีมตอบเร็ว ติดตามงานต่อเนื่อง · <b>Improve</b> พัฒนาร่วมกับลูกค้าระยะยาว
+      </td></tr>
+
+      <tr><td><code>8</code></td><td><b>โรงงานและคุณภาพ</b><br>07 · FACTORY &amp; QUALITY</td><td>Section รูปภาพ + ข้อความ ตามด้วย Section กล่องสี</td><td>
+        <b>หัวข้อ:</b> โรงงาน กระบวนการผลิต และคุณภาพที่ตรวจสอบได้<br>
+        <b>ภาพ:</b> โรงงาน / กระบวนการผลิต 3:2<br><br>
+        <b>กล่องพื้น <code>#456568</code> ตัวอักษรขาว — “ข้อมูลที่ผู้ซื้อและ QA ต้องใช้”</b><br>
+        • มาตรฐานและใบรับรอง ISO 9001:2015<br>
+        • ขั้นตอนขอเอกสาร Supplier Approval<br>
+        • รองรับการเยี่ยมชมโรงงานล่วงหน้า<br>
+        → ลิงก์ “ดูเอกสารและมาตรฐาน”
+      </td></tr>
+
+      <tr><td><code>9</code></td><td><b>ศูนย์ความรู้</b><br>09 · KNOWLEDGE CENTER</td><td>Section บทความ (ดึงอัตโนมัติจากแท็ก)</td><td>
+        <b>หัวข้อ:</b> ข้อมูลที่ช่วยให้ตัดสินใจได้ถูกต้อง<br><br>
+        <b>GUIDE</b> เลือกแกนกระดาษอย่างไร — ID, Length, Thickness และความเชื่อมโยง<br>
+        <b>TROUBLESHOOT</b> แก้ปัญหาการใช้งาน — อาการเสียหายและข้อมูลที่ต้องตรวจ<br>
+        <b>STANDARD</b> มาตรฐานและข้อกำหนด — เอกสารและค่าที่ควรระบุก่อน
+      </td></tr>
+
+      <tr><td><code>10</code></td><td><b>ปิดท้ายชวนติดต่อ</b></td><td>Section ข้อความ + 2 ปุ่ม พื้น <code>#EDE3D4</code> จัดกึ่งกลาง</td><td>
+        <b>หัวข้อ:</b> มีสเปก มีปัญหา หรือกำลังพัฒนาสินค้าใหม่?<br>
+        <b>ปุ่ม 1:</b> ขอคำปรึกษา (พื้น <code>#49362D</code>) → <code>/contact-us</code><br>
+        <b>ปุ่ม 2:</b> ขอใบเสนอราคา (พื้น <code>#C7892B</code>) → <code>/contact-us#quote</code>
+      </td></tr>
+    </tbody>
+  </table></div>
+
+  <ol class="steps">
+    <li><span class="sn">3.11</span><div class="sbody">
+      <p class="st">แก้คำผิดในแบบ 2 จุด ก่อนกรอกจริง</p>
+      <ul>
+        <li>การ์ด B ในแบบเขียนว่า <b>“กระดาษโปสเตอร์”</b> — ควรเป็น <b>“กระบอกโปสเตอร์”</b> ตาม Scope ข้อ 2</li>
+        <li>Footer ในแบบเป็น <code>02-XXX-XXXX</code> — ใส่เบอร์จริง 02-897-0694-7</li>
+      </ul>
+    </div></li>
+
+    <li><span class="sn">3.12</span><div class="sbody">
+      <p class="st">เลข Section ในแบบข้าม 08 ไป — ไม่ต้องตกใจ</p>
+      <p>แบบเรียง 01 → 07 แล้วกระโดดไป 09 กล่องเขียว “ข้อมูลที่ผู้ซื้อและ QA ต้องใช้” คือ 08 ที่ถูกยุบเข้าไปอยู่ใน Section 07 ทำตามตารางข้างบนได้เลย ไม่ต้องหา Section ที่หายไป</p>
+    </div></li>
+
+    <li><span class="sn">3.13</span><div class="sbody">
+      <p class="st">ทำซ้ำกับอีก 2 กลุ่มด้วยการคัดลอกหน้า</p>
+      <span class="path">จัดการเมนู → เมนู paper-core → คัดลอก / Duplicate</span>
+      <p>คัดลอกไปเป็น <code>poster-tube</code> และ <code>ts-tube-box</code> แล้วแก้ 4 อย่างต่อหน้า: <b>สีเน้น</b> · <b>ข้อความแถบบน</b> (02 · POSTER TUBE / 03 · TS TUBE BOX) · <b>ข้อความ Hero</b> · <b>ภาพทั้งหมด</b> — โครงและสีพื้นเก็บไว้เหมือนเดิม นี่คือสิ่งที่ Scope ข้อ 6 เรียกว่า “มีบุคลิกต่างกัน แต่ยังอยู่ภายใต้บริษัทเดียวกัน”</p>
+    </div></li>
+
+    <li><span class="sn">3.14</span><div class="sbody">
+      <p class="st">ประกอบหน้าแรกของบริษัท (ตามข้อตัดสินใจ A1)</p>
+      <p>ที่ Landing Page <code>home-2026</code> ใช้โครงเดียวกันแต่สลับเนื้อ:</p>
+      <ul>
+        <li>Hero — พูดถึงบริษัท ไม่ใช่แกนกระดาษอย่างเดียว</li>
+        <li>แถบความน่าเชื่อถือ — ใช้ชุดเดิม 4 ตัว</li>
+        <li>Section สินค้า — <b>5 การ์ด</b> ตาม Scope ข้อ 3.2: แกนกระดาษ · กระบอกโปสเตอร์ · กล่องกลมกระดาษ · หลอดกระดาษ (ลิงก์ออก) · แก้วสกรีนลาย (ลิงก์ออก)</li>
+        <li>เส้นทางลูกค้า · อุตสาหกรรม · Why TS · โรงงานและคุณภาพ · ศูนย์ความรู้ · ปิดท้าย — ใช้ชุดเดียวกับหน้ากลุ่ม</li>
+      </ul>
+      <p>ลำดับนี้ตรงกับ Scope ข้อ 4 ที่กำหนดว่าหน้าแรกต้องเล่า: บริษัทคือใคร → สินค้า 5 หมวด → เลือกตามการใช้งาน → อุตสาหกรรมที่ให้บริการ → จุดแข็งด้านโรงงานและคุณภาพ</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 4</span><h2>หน้าสินค้า 5 หมวด</h2></div>
+  <p class="phase-sub">Scope ข้อ 5 เขียนหัวข้อที่ต้องมีในแต่ละหมวดไว้แล้ว ใช้เป็น checklist ตรง ๆ</p>
+
+  <ol class="steps">
+    <li><span class="sn">4.1</span><div class="sbody">
+      <p class="st">Paper Core — เติมให้ครบ 5 หัวข้อ</p>
+      <p>ประเภทและการใช้งานของแกนกระดาษ · อุตสาหกรรมที่รองรับ · ขนาดและสเปกที่ผลิตได้ · ความสามารถของโรงงาน · การตรวจสอบและควบคุมคุณภาพ</p>
+      <p><b>ต้องมีตารางสเปก</b> อย่างน้อย: เส้นผ่านศูนย์กลางใน 22–406 มม. · ความหนา 1.5–17 มม. · ความยาวสั่งได้ — ลูกค้ากลุ่มนี้เข้าเว็บมาหาตัวเลข ไม่ได้มาอ่านคำโฆษณา</p>
+    </div></li>
+    <li><span class="sn">4.2</span><div class="sbody">
+      <p class="st">Poster Tube — เติมให้ครบ 5 หัวข้อ</p>
+      <p>รูปแบบการใช้งาน · ขนาดที่มีหรือสั่งผลิตได้ · รูปแบบฝาปิด · งานพร้อมใช้และงานสั่งผลิต · ช่องทางสอบถามหรือสั่งซื้อ</p>
+    </div></li>
+    <li><span class="sn">4.3</span><div class="sbody">
+      <p class="st">TS Tube Box — เติมให้ครบ 6 หัวข้อ</p>
+      <p>ตัวอย่างการใช้งานกับสินค้าประเภทต่าง ๆ · รูปแบบและโครงสร้างกล่อง · กระดาษและวัสดุที่เลือกได้ · งานพิมพ์และงานตกแต่ง · ขั้นตอนการพัฒนางานร่วมกับลูกค้า · ผลงานและตัวอย่าง</p>
+      <p>หมวดนี้เน้นภาพมากที่สุดในสามกลุ่ม เพราะลูกค้าตัดสินใจจากรูปลักษณ์ — ให้พื้นที่แกลเลอรีมากกว่าตัวหนังสือ</p>
+    </div></li>
+    <li><span class="sn">4.4</span><div class="sbody">
+      <p class="st">หลอดกระดาษ + แก้วสกรีนลาย — ทำเป็นการ์ดลิงก์ออก</p>
+      <p>สร้างเมนูประเภท <b>เมนูลิงก์</b> ชี้ไป <code>https://www.tspaperstraws.com</code> ตั้งให้เปิดแท็บใหม่ และเขียนคำบนการ์ดให้ชัดว่ากำลังจะออกไปเว็บในเครือ เช่น “ดูรายละเอียดที่เว็บไซต์ TS Paper Straws →” ไม่งั้นคนจะงงว่าทำไมหน้าตาเว็บเปลี่ยน</p>
+    </div></li>
+    <li><span class="sn">4.5</span><div class="sbody">
+      <p class="st">ใส่ปุ่ม “ขอใบเสนอราคาสินค้านี้” ทุกหน้าหมวด</p>
+      <p>ให้ปุ่มพาไปฟอร์มเดียวกัน แต่เติมพารามิเตอร์บอกที่มา เช่น <code>/contact-us?p=paper-core</code> เพื่อให้รู้ว่าใบขอราคามาจากหมวดไหน</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 5</span><h2>คุณภาพ · เกี่ยวกับบริษัท · ศูนย์ความรู้</h2></div>
+  <ol class="steps">
+    <li><span class="sn">5.1</span><div class="sbody">
+      <p class="st">หน้าคุณภาพและมาตรฐาน (Scope 3.3)</p>
+      <p>เรียง 6 หัวข้อ: ระบบควบคุมคุณภาพ → มาตรฐานโรงงาน → ใบรับรอง → การตรวจสอบวัตถุดิบ → กระบวนการผลิต → การตรวจสอบสินค้าสำเร็จรูป</p>
+      <p>แนบไฟล์ ISO 9001:2015 เป็น PDF ให้ดาวน์โหลดได้ และเพิ่มกล่อง “ขอเอกสาร Supplier Approval” ที่ลิงก์ไปฟอร์ม — หน้านี้คือหน้าที่ฝ่ายจัดซื้อของลูกค้าจะเปิดตอนประเมินซัพพลายเออร์</p>
+    </div></li>
+    <li><span class="sn">5.2</span><div class="sbody">
+      <p class="st">หน้าเกี่ยวกับบริษัท (Scope 3.4)</p>
+      <p>ประวัติบริษัท · วิสัยทัศน์ · ความเชี่ยวชาญ · โรงงาน · ทีมงาน · Core Value — <b>THE TS WAY</b></p>
+      <p>ให้ THE TS WAY มี Section ของตัวเอง อย่ายัดเป็นย่อหน้าเดียว เพราะ Footer ก็ใช้ประโยค Trust · Solution · Work as One จากตรงนี้ ต้องขยายให้เห็นว่าแต่ละคำแปลว่าอะไรในทางปฏิบัติ</p>
+    </div></li>
+    <li><span class="sn">5.3</span><div class="sbody">
+      <p class="st">ศูนย์ความรู้ (Scope 3.5) — วางระบบแท็กก่อนเขียนบทความ</p>
+      <p>สร้างแท็ก 3 กลุ่มให้ตรงกับการ์ดในแบบ: <code>guide</code> · <code>troubleshoot</code> · <code>standard</code> แล้วสร้างเมนูประเภท <b>เมนูป้ายกำกับ</b> ชี้ไปแต่ละแท็ก</p>
+      <p>ผลคือ Section 09 บนหน้าแรกจะดึงบทความใหม่มาแสดงเองทุกครั้งที่คุณเขียนเพิ่ม โดยไม่ต้องกลับมาแก้หน้าแรก</p>
+      <p><b>บทความ 6 ชิ้นแรกที่ควรเขียน:</b> วิธีอ่านสเปกแกนกระดาษ ID/Length/Thickness · แกนย่นแกนยุบเกิดจากอะไร · เลือกความหนาแกนอย่างไรให้พอดีน้ำหนักม้วน · กระบอกโปสเตอร์เลือกขนาดจากอะไร · กล่องกลมกระดาษพิมพ์แบบไหนได้บ้าง · เอกสารที่ต้องเตรียมสำหรับ Supplier Approval</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 6</span><h2>ฟอร์ม — จุดที่เว็บเปลี่ยนเป็นยอดขาย</h2></div>
+  <p class="phase-sub">Scope ข้อ 7 ระบุชัดว่าต้อง “รองรับการแนบรูปภาพ Drawing หรือตัวอย่างไฟล์ประกอบการสอบถาม” ตรวจก่อนว่าแพ็กเกจของคุณมีฟิลด์แนบไฟล์</p>
+  <ol class="steps">
+    <li><span class="sn">6.1</span><div class="sbody">
+      <span class="path">จัดการเว็บไซต์ → แบบฟอร์ม → สร้างแบบฟอร์ม</span>
+      <p class="st">ฟอร์ม 1 — ขอใบเสนอราคา</p>
+      <div class="tw"><table>
+        <thead><tr><th>ฟิลด์</th><th>ชนิด</th><th>บังคับ</th></tr></thead>
+        <tbody>
+          <tr><td>ชื่อ-นามสกุล</td><td>ข้อความ</td><td>ใช่</td></tr>
+          <tr><td>บริษัท</td><td>ข้อความ</td><td>ใช่</td></tr>
+          <tr><td>อีเมล</td><td>อีเมล</td><td>ใช่</td></tr>
+          <tr><td>เบอร์โทร</td><td>ข้อความ</td><td>ใช่</td></tr>
+          <tr><td>สินค้าที่สนใจ</td><td>ตัวเลือก 5 หมวด</td><td>ใช่</td></tr>
+          <tr><td>ID (มม.) · Length (มม.) · Thickness (มม.)</td><td>ตัวเลข 3 ช่อง</td><td>ไม่</td></tr>
+          <tr><td>จำนวนที่ต้องการ</td><td>ข้อความ</td><td>ไม่</td></tr>
+          <tr><td>แนบไฟล์ Drawing / ตัวอย่าง</td><td>อัปโหลดไฟล์</td><td>ไม่</td></tr>
+          <tr><td>รายละเอียดเพิ่มเติม</td><td>ข้อความยาว</td><td>ไม่</td></tr>
+        </tbody>
+      </table></div>
+      <p>สามช่อง ID / Length / Thickness คือหัวใจ — แบบเน้นตัวเลขชุดนี้ถึง 3 ที่ (Hero, การ์ด A1, กล่อง QA) เพราะมันคือสิ่งที่ทำให้ทีมขายตอบราคาได้ทันทีโดยไม่ต้องโทรถามกลับ</p>
+    </div></li>
+    <li><span class="sn">6.2</span><div class="sbody">
+      <p class="st">ฟอร์ม 2 — สมัครงาน</p>
+      <p>ชื่อ-นามสกุล · เบอร์โทร · อีเมล · ตำแหน่งที่สนใจ (ตัวเลือก) · แนบ Resume (อัปโหลดไฟล์) · ข้อความถึงฝ่ายบุคคล</p>
+      <p>หน้าร่วมงานกับเราต้องมีครบ 4 อย่างตาม Scope: ตำแหน่งที่เปิดรับ · สถานที่ทำงานและข้อมูลเบื้องต้น · ฟอร์มกรอกข้อมูล · ปุ่ม LINE ฝ่ายบุคคล</p>
+    </div></li>
+    <li><span class="sn">6.3</span><div class="sbody">
+      <p class="st">ตั้งค่าอีเมลแจ้งเตือนและระบบกันสแปม</p>
+      <ul>
+        <li>ผู้รับแจ้งเตือน: ใส่อีเมลกลางของฝ่ายขาย <b>ไม่ใช่</b> อีเมลส่วนตัวของพนักงานคนใดคนหนึ่ง</li>
+        <li>เปิด reCAPTCHA — Scope ข้อ 7 บรรทัดสุดท้ายระบุว่า “มีระบบป้องกันข้อความขยะจากแบบฟอร์ม”</li>
+        <li>ตั้งข้อความขอบคุณหลังกดส่ง ให้บอกกรอบเวลาตอบกลับจริง เช่น “ทีมงานจะติดต่อกลับภายใน 1 วันทำการ”</li>
+      </ul>
+    </div></li>
+    <li><span class="sn">6.4</span><div class="sbody">
+      <p class="st">ทดสอบส่งจริงจากมือถือ 1 ครั้ง พร้อมแนบไฟล์</p>
+      <p>เช็ค 3 อย่าง: อีเมลเข้าจริงไหม · ไฟล์แนบเปิดได้ไหม · หน้าขอบคุณแสดงถูกไหม — ฟอร์มที่ตั้งเสร็จแต่ไม่เคยทดสอบคือสาเหตุอันดับหนึ่งที่เว็บบริษัทเสียลูกค้าเงียบ ๆ</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 7</span><h2>ช่องทางติดต่อและลิงก์เชื่อมเว็บในเครือ</h2></div>
+  <ol class="steps">
+    <li><span class="sn">7.1</span><div class="sbody">
+      <p class="st">แถบปุ่มลอยล่างจอมือถือ (โทรหาเรา | ขอใบเสนอราคา)</p>
+      <p>แบบกำหนดแถบนี้ไว้ท้ายทั้งสองหน้า ถ้าธีมของคุณไม่มีให้ตั้งตรง ๆ ให้ใช้ปุ่มลอย/วิดเจ็ตแชทของ R-Web ตั้งสองปุ่ม: <code>tel:028970694</code> และลิงก์ฟอร์ม แสดงเฉพาะบนมือถือ</p>
+    </div></li>
+    <li><span class="sn">7.2</span><div class="sbody">
+      <p class="st">ปุ่ม LINE, โทร, อีเมล ตาม Scope ข้อ 7</p>
+      <p>ใส่ทั้งใน Footer และหน้าติดต่อ: <code>tel:</code> · <code>mailto:</code> · <code>https://line.me/R/ti/p/@tspapertube</code></p>
+    </div></li>
+    <li><span class="sn">7.3</span><div class="sbody">
+      <p class="st">เชื่อม Social Media และเว็บ Paper Straws</p>
+      <p>ไอคอน Facebook / YouTube / Shopee ที่ Footer และการ์ดลิงก์ไป <code>tspaperstraws.com</code> ที่หน้าแรกและหน้าสินค้า ตั้งให้เปิดแท็บใหม่ทั้งหมด</p>
+    </div></li>
+    <li><span class="sn">7.4</span><div class="sbody">
+      <p class="st">ฝังแผนที่ในหน้าติดต่อ</p>
+      <p>ที่อยู่: 47 ซอยแสมดำ 29 ถนนพระราม 2 แขวงแสมดำ เขตบางขุนเทียน กรุงเทพฯ 10150 — ฝัง Google Maps และใส่ปุ่ม “นำทาง” ให้กดเปิดแอปแผนที่ได้เลย</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 8</span><h2>สองภาษา (ทำต่อเมื่อข้อตัดสินใจ B = รองรับ)</h2></div>
+  <ol class="steps">
+    <li><span class="sn">8.1</span><div class="sbody">
+      <p class="st">เปิดภาษาอังกฤษในตั้งค่าเว็บไซต์ แล้วตรวจว่า URL แยกกัน</p>
+      <p>ต้องได้เป็น <code>/en/...</code> หรือโดเมนย่อยแยก ไม่ใช่การสลับข้อความบน URL เดิม ไม่งั้น Google จะเก็บได้ภาษาเดียว</p>
+    </div></li>
+    <li><span class="sn">8.2</span><div class="sbody">
+      <p class="st">แปลตามลำดับความสำคัญ ไม่ต้องแปลทั้งเว็บพร้อมกัน</p>
+      <p>เรียง: หน้าแรก → 3 หน้ากลุ่มสินค้า → คุณภาพและมาตรฐาน → เกี่ยวกับบริษัท → ติดต่อ → ศูนย์ความรู้ (ทยอยได้)</p>
+      <p>ลูกค้าต่างชาติของโรงงานแกนกระดาษเข้ามาดูสองอย่างเป็นหลัก: สเปกที่ผลิตได้ และใบรับรอง — สองหน้านี้ต้องเสร็จก่อนหน้าอื่น</p>
+    </div></li>
+    <li><span class="sn">8.3</span><div class="sbody">
+      <p class="st">อย่าใช้คำแปลอัตโนมัติกับหน้าคุณภาพและสเปก</p>
+      <p>ศัพท์เทคนิคแปลผิดในหน้าที่ฝ่ายจัดซื้อใช้ประเมินซัพพลายเออร์ = เสียงานจริง ให้คนที่รู้งานตรวจสองหน้านี้</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 9</span><h2>SEO · Redirect · วัดผล — ทำก่อนเปิดใช้จริง</h2></div>
+  <p class="phase-sub">Phase ที่คนข้ามบ่อยที่สุด และเป็น Phase เดียวที่ข้ามแล้วเสียหายถาวร</p>
+  <ol class="steps">
+    <li><span class="sn">9.1</span><div class="sbody">
+      <p class="st">ตั้ง Redirect จากตาราง 0.1 ทุกแถวที่ตอบว่า “ยุบ” หรือ “ไม่ใช้”</p>
+      <p>ชี้ URL เดิม → URL ใหม่ที่เนื้อหาใกล้เคียงที่สุด (ไม่ใช่ชี้ทุกอันมาหน้าแรก) ถ้า R-Web ไม่มีเครื่องมือ Redirect ให้แจ้ง Readyplanet ตั้งให้ระดับเซิร์ฟเวอร์</p>
+      <div class="warn"><span class="lbl">อย่าข้ามข้อนี้</span><p>เว็บคุณมีหน้าที่ Google เก็บไว้แล้วอย่าง <code>/17170958/paper-tube-paper-core</code> และ <code>/17156211/paper-straws</code> ถ้าหน้าเหล่านี้กลายเป็น 404 หลังเปลี่ยนโครง คุณจะเสียทราฟฟิกที่สะสมมาหลายปี และใช้เวลาหลายเดือนกว่าจะกลับมา</p></div>
+    </div></li>
+    <li><span class="sn">9.2</span><div class="sbody">
+      <p class="st">กรอก Title และ Description รายหน้า</p>
+      <p>Title 55–60 ตัวอักษร Description 150–160 ตัวอักษร ใส่คำที่ลูกค้าพิมพ์หาจริง เช่น “โรงงานผลิตแกนกระดาษ”, “แกนกระดาษอุตสาหกรรม”, “กระบอกโปสเตอร์”, “กล่องกลมกระดาษ” — หนึ่งหน้าใช้หนึ่งคำหลัก อย่าใช้คำเดียวกันซ้ำหลายหน้าเพราะจะแย่งอันดับกันเอง</p>
+    </div></li>
+    <li><span class="sn">9.3</span><div class="sbody">
+      <p class="st">ใส่ ALT ให้ภาพทุกใบ</p>
+      <p>บรรยายสิ่งที่อยู่ในภาพ เช่น “แกนกระดาษอุตสาหกรรมขนาด 76 มม. เรียงในโรงงาน TS Paper Tube” ไม่ใช่ “image1.jpg”</p>
+    </div></li>
+    <li><span class="sn">9.4</span><div class="sbody">
+      <p class="st">ติด Google Analytics 4 และ Search Console</p>
+      <p>Scope ข้อ 7 กำหนดให้ “ติดตั้งระบบวัดผลการเข้าชมและการติดต่อจากเว็บไซต์” — ตั้ง Event นับการกดส่งฟอร์ม กดปุ่มโทร และกดปุ่ม LINE ด้วย ไม่ใช่นับแค่จำนวนคนเข้า</p>
+    </div></li>
+    <li><span class="sn">9.5</span><div class="sbody">
+      <p class="st">ยืนยัน SSL และส่ง sitemap ใหม่</p>
+      <p>ตรวจว่าทุกหน้าเปิดด้วย <code>https://</code> ไม่มีเตือน แล้วส่ง <code>sitemap.xml</code> ใหม่เข้า Search Console</p>
+    </div></li>
+  </ol>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">Phase 10</span><h2>ตรวจก่อนเปิดใช้จริง</h2></div>
+  <p class="phase-sub">ทำครบทุกข้อแล้วค่อยสลับหน้าแรก</p>
+  <ul class="check">
+    <li>เปิดบนมือถือจริง 1 เครื่อง + แท็บเล็ต 1 เครื่อง ไม่ใช่แค่ย่อหน้าต่างบนคอม</li>
+    <li>ไม่มีที่ไหนต้องเลื่อนจอไปทางขวา (โดยเฉพาะตารางสเปก)</li>
+    <li>ปุ่ม “ขอใบเสนอราคา” กดได้จากทุกหน้า</li>
+    <li>ส่งฟอร์มทดสอบพร้อมไฟล์แนบ แล้วอีเมลเข้าจริง</li>
+    <li>กดปุ่มโทรจากมือถือแล้วขึ้นเบอร์ถูก</li>
+    <li>ลิงก์ไป tspaperstraws.com เปิดแท็บใหม่ ไม่พาออกจากเว็บ</li>
+    <li>URL เดิมทุกอันจากตาราง 0.1 เปิดได้ หรือเด้งไปหน้าใหม่ถูกที่ (ไล่ทีละอัน)</li>
+    <li>ภาพทุกใบมี ALT และไม่มีภาพไหนเบลอบนจอความละเอียดสูง</li>
+    <li>สีปุ่มและหัวข้อตรงกับ Phase 1 ทุกหน้า ไม่มีหน้าไหนหลุดชุดสี</li>
+    <li>ไม่มีข้อความ <code>02-XXX-XXXX</code> หรือคำว่า “ตัวอย่าง” หลงเหลืออยู่</li>
+    <li>หน้าโหลดเสร็จภายใน 3 วินาทีบนเน็ตมือถือ</li>
+    <li>เปิดใน Chrome, Safari และ LINE Browser ได้ครบ</li>
+  </ul>
+</section>
+
+<section class="phase" id="limit">
+  <div class="phase-head"><span class="phase-num">ข้อจำกัด</span><h2>สิ่งที่ R-Web ทำตามแบบไม่ได้ตรง ๆ และทางออก</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>สิ่งที่แบบกำหนด</th><th>ปัญหาบน R-Web</th><th>ทางออก</th></tr></thead>
+    <tbody>
+      <tr><td>แถบสีเต็มความกว้างจอ (01 · PAPER CORE, แถบสถิติ, Why TS)</td><td>บางธีมจำกัดความกว้างเนื้อหาไว้ตรงกลาง</td><td>เลือกรูปแบบ Section ที่มีตัวเลือก “เต็มความกว้าง” ถ้าไม่มี ใช้ภาพพื้นหลังสีทึบแทน หรือขอ Readyplanet ปรับธีม</td></tr>
+      <tr><td>การ์ด B1–C2 แบบพับเปิดปิดได้</td><td>ไม่ใช่ทุกธีมมี Accordion</td><td>ทำเป็นการ์ดกางไว้ทั้งหมด ตัดคำอธิบายให้สั้นลง หน้าจะยาวขึ้นเล็กน้อยแต่ใช้งานได้เหมือนกัน</td></tr>
+      <tr><td>แถบปุ่มลอยล่างจอมือถือ</td><td>ไม่ใช่ฟีเจอร์มาตรฐาน</td><td>ใช้ปุ่มลอย/วิดเจ็ตแชทที่ R-Web มี ตั้ง 2 ปุ่ม แสดงเฉพาะมือถือ</td></tr>
+      <tr><td>ฟอนต์ไทยทรงเรขาคณิตแบบในแบบ</td><td>รายการฟอนต์จำกัดตามธีม</td><td>เลือกที่ใกล้ที่สุดตามขั้นตอน 1.3 แล้วชดเชยด้วยการคุมน้ำหนักและระยะห่างให้เป๊ะ ซึ่งมีผลต่อความรู้สึกมากกว่าตัวฟอนต์</td></tr>
+      <tr><td>มุมโค้งและระยะห่างเป๊ะตามแบบ</td><td>ปรับได้เป็นชุด ไม่ใช่รายชิ้น</td><td>ยอมรับความต่างเล็กน้อย — ให้ความสำคัญกับ “สีถูก ลำดับถูก ข้อความถูก” ก่อนความเป๊ะระดับพิกเซล</td></tr>
+      <tr><td>ตัวกรองสินค้าตามขนาด ID/Thickness</td><td>ระบบสินค้ากรองตามหมวดและป้ายกำกับ ไม่ใช่ช่วงตัวเลข</td><td>สร้างป้ายกำกับเป็นช่วง เช่น <code>ID 22–76</code>, <code>ID 77–152</code> แล้วให้กรองจากป้าย</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <span class="lbl">ถ้าติดหลายข้อพร้อมกัน</span>
+    <p>ถ้าเจอว่าธีมปัจจุบันติดข้อจำกัดเกิน 3 ข้อในตารางนี้ ให้คุยกับ Readyplanet เรื่องเปลี่ยนธีมหรือใช้บริการ Smart Design ก่อนลงแรงประกอบเนื้อหา — ถูกกว่าการทำเสร็จแล้วมารื้อ</p>
+  </div>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><span class="phase-num">ไทม์ไลน์</span><h2>ลำดับสัปดาห์ที่แนะนำ</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>สัปดาห์</th><th>ทำอะไร</th><th>เห็นผลอย่างไร</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>ตอบข้อตัดสินใจ A–C · Phase 0 · Phase 1</td><td>เว็บเดิมเปลี่ยนสีและฟอนต์เป็น CI ใหม่แล้ว ทั้งที่ยังไม่แตะเนื้อหา</td></tr>
+      <tr><td>2</td><td>Phase 2 · Phase 3 หน้า Paper Core</td><td>มีหน้าตัวอย่างจริงให้ผู้บริหารดูและอนุมัติ</td></tr>
+      <tr><td>3</td><td>Phase 3 อีก 2 กลุ่ม + หน้าแรก · Phase 4</td><td>โครงหลักครบ</td></tr>
+      <tr><td>4</td><td>Phase 5 · Phase 6 · Phase 7</td><td>เว็บรับงานจากลูกค้าได้จริง</td></tr>
+      <tr><td>5</td><td>Phase 9 · Phase 10 · สลับหน้าแรก</td><td>เปิดใช้จริง</td></tr>
+      <tr><td>ต่อเนื่อง</td><td>Phase 8 · เขียนบทความศูนย์ความรู้เดือนละ 2 ชิ้น</td><td>อันดับ Google ค่อย ๆ ขึ้นจากคำค้นเชิงเทคนิค</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>จุดที่ควรหยุดขออนุมัติ:</b> ปลายสัปดาห์ 2 หลังหน้า Paper Core เสร็จ ให้คนตัดสินใจดูก่อนทำอีก 2 กลุ่ม — ถ้าต้องแก้ทิศทาง แก้ที่หน้าเดียวถูกกว่าแก้สามหน้า</p>
+</section>
+
+<footer class="end">
+  <p>เรียบเรียงจาก <b>TS Website — Preliminary Scope</b> และ <b>Paper Core Homepage Design</b> · ค่าสีทั้งหมดดึงจากไฟล์แบบโดยตรง · ชื่อเมนูหลังบ้านอ้างอิงคู่มือ R-Web ที่ <a href="https://rweb-manual.readyplanet.com/">rweb-manual.readyplanet.com</a> และ <a href="https://help.readyplanet.com/575/r-web">help.readyplanet.com/575/r-web</a></p>
+</footer>
+
+</div>
